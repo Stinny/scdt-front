@@ -1,4 +1,16 @@
+import { useEffect } from 'react'
+import { ConnectButton } from '@rainbow-me/rainbowkit'
+import { useAccount } from 'wagmi'
+import { useNavigate } from 'react-router-dom'
+
 function Hero() {
+  const { isConnected } = useAccount()
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    if (isConnected) navigate('/dashboard')
+  }, [isConnected, navigate])
+
   return (
     <section className="flex flex-col items-center justify-center text-center px-6 pt-40 pb-24">
       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 mb-6">
@@ -16,9 +28,7 @@ function Hero() {
         Polygon, Arbitrum, and more — all from one streamlined interface.
       </p>
 
-      <button className="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-lg transition-colors text-sm">
-        Connect Wallet
-      </button>
+      <ConnectButton />
 
       <p className="text-gray-600 text-xs mt-4">
         Supports MetaMask, WalletConnect, Coinbase Wallet, and more
